@@ -27,6 +27,8 @@ import { sleep } from "@/utils/sleep";
 export const GMAIL_UNITS_PER_MESSAGE_GET = 20;
 /** Unit cost of `users.messages.list` (unchanged by the 2026-05-01 change). */
 export const GMAIL_UNITS_PER_MESSAGE_LIST = 5;
+/** Unit cost of `users.threads.get`. */
+export const GMAIL_UNITS_PER_THREAD_GET = 10;
 
 const DEFAULT_UNITS_PER_MINUTE_PER_USER = 15_000;
 // Leave headroom for the account's other Gmail traffic (watches, label sync,

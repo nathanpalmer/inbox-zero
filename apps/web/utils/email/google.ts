@@ -21,6 +21,8 @@ import type { MessageWithPayload, ParsedMessage } from "@/utils/types";
 import { parseMessage } from "@/utils/gmail/message";
 import {
   GMAIL_UNITS_PER_MESSAGE_GET,
+  GMAIL_UNITS_PER_MESSAGE_LIST,
+  GMAIL_UNITS_PER_THREAD_GET,
   paceGmailQuota,
 } from "@/utils/gmail/quota";
 import {
@@ -208,6 +210,10 @@ export class GmailProvider implements EmailProvider {
 
   async getThreads(labelId?: string): Promise<EmailThread[]> {
     return this.withRateLimitTracking("get-threads", async () => {
+      await paceGmailQuota(
+        this.emailAccountId ?? "gmail-default",
+        GMAIL_UNITS_PER_MESSAGE_LIST,
+      );
       const response = await this.client.users.threads.list({
         userId: "me",
         q: labelId ? `in:${labelId}` : undefined,
@@ -226,6 +232,13 @@ export class GmailProvider implements EmailProvider {
     options?: GetThreadOptions,
   ): Promise<EmailThread> {
     return this.withRateLimitTracking("get-thread", async () => {
+      // threads.get returns the whole thread and is the main unpaced burst when
+      // getThreads fans out over many threads. Pacing here spreads that fan-out
+      // into reserved slots, the same way message reads are paced.
+      await paceGmailQuota(
+        this.emailAccountId ?? "gmail-default",
+        GMAIL_UNITS_PER_THREAD_GET,
+      );
       const data = options?.complete
         ? await getCompleteGmailThread(threadId, this.client, options.signal)
         : (
