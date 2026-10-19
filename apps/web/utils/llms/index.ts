@@ -72,6 +72,7 @@ import {
 } from "@/utils/llms/cli-provider";
 import {
   appendOllamaOnlySystemGuidance,
+  appendOpenAiCompatibleJsonGuidance,
   OLLAMA_STRUCTURED_OUTPUT_GUIDANCE,
 } from "@/utils/llms/ollama-guidance";
 import { createScopedLogger } from "@/utils/logger";
@@ -504,14 +505,17 @@ export function createGenerateObject({
         promptHardening,
       });
       const protectedOptions = appendOllamaOnlySystemGuidance(
-        enforceSensitiveDataPolicy({
-          options: { ...options, instructions: systemText },
-          policy: emailAccount.sensitiveDataPolicy,
-          logger,
-          label,
-          userId: emailAccount.userId,
-          emailAccountId: emailAccount.id,
-        }),
+        appendOpenAiCompatibleJsonGuidance(
+          enforceSensitiveDataPolicy({
+            options: { ...options, instructions: systemText },
+            policy: emailAccount.sensitiveDataPolicy,
+            logger,
+            label,
+            userId: emailAccount.userId,
+            emailAccountId: emailAccount.id,
+          }),
+          candidate,
+        ),
         candidate,
         OLLAMA_STRUCTURED_OUTPUT_GUIDANCE,
       );
