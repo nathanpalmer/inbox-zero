@@ -314,7 +314,14 @@ function selectModel(
       const openaiCompatible = createOpenAICompatible({
         name: "openai-compatible",
         baseURL,
-        supportsStructuredOutputs: true,
+        // Structured-output support is provider-specific, and the AI SDK's own
+        // default is false. Claiming it unconditionally makes the SDK send
+        // response_format: json_schema, which DeepSeek rejects with 400 "This
+        // response_format type is unavailable now" - breaking every rule match
+        // and webhook message. Default to the SDK behaviour (json_object) and
+        // let deployments opt in for providers that really support schemas.
+        supportsStructuredOutputs:
+          process.env.OPENAI_COMPATIBLE_SUPPORTS_STRUCTURED_OUTPUTS === "true",
         ...getOpenAiCompatibleAuthOptions(openAiCompatibleApiKey),
       });
       return {
