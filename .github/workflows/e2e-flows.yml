@@ -34,7 +34,7 @@ env:
 
 jobs:
   check-enabled:
-    runs-on: superci
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -54,7 +54,7 @@ jobs:
   e2e-flows:
     needs: check-enabled
     if: needs.check-enabled.outputs.enabled == 'true'
-    runs-on: superci
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: read
@@ -282,7 +282,7 @@ jobs:
   notify-disabled:
     needs: check-enabled
     if: needs.check-enabled.outputs.enabled != 'true'
-    runs-on: superci
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:

@@ -27,7 +27,7 @@ jobs:
   build-docker:
     if: github.repository == 'elie222/inbox-zero'
     name: "Build Docker Image"
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: superci
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 

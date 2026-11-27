@@ -16,7 +16,7 @@ jobs:
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
       )
     
-    runs-on: superci
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
