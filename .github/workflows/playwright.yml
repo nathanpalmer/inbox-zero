@@ -117,7 +117,7 @@ env:
 jobs:
   select:
     name: Select specs and build browser app
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 10
     outputs:
       batches: ${{ steps.targets.outputs.batches }}
@@ -207,7 +207,7 @@ jobs:
       fail-fast: false
       matrix:
         batch: ${{ fromJSON(needs.select.outputs.batches) }}
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: ${{ matrix.batch.timeoutMinutes }}
     services:
       postgres:
@@ -317,7 +317,7 @@ jobs:
     name: Web E2E
     needs: [select, playwright]
     if: ${{ always() && !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 1
     steps:
       - name: Require every selected spec to pass
@@ -336,7 +336,7 @@ jobs:
     name: Browser report
     needs: [select, playwright]
     if: ${{ always() && !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
